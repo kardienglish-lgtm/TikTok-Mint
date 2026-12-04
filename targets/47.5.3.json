@@ -1,0 +1,103 @@
+{
+  "version": "47.5.3",
+  "package": "com.zhiliaoapp.musically",
+  "status": "in progress",
+  "notes": "Audit of tiktok-47-5-3.apk (com.zhiliaoapp.musically, 57 dex). Found: comment sticker tap LX/0zRY;->LIZ, comment sticker sheet LX/14fh;->LJ, HDR hook, Lottie feed heart, loading marker. Missing: hold-to-speed feed listener LY/ATListenerS452S0100000_16;->onTouch$8, hold-to-speed edge listener LX/16wu;->onTouch, native settings-row LX/0MUp;->LIZ. Remap needed: sticker helpers RQ1, rP, DD2, vQ1. Not built yet.",
+  "splash": {
+    "drawable_id": "0x7F0413DD",
+    "resource_path": "res/c/a8y.png",
+    "layout_path": "res/a/bio.xml",
+    "layout": "found by the build on tiktok 47.5.3 (log: resolved by resource name); present in the apk"
+  },
+  "anchors": {
+    "sticker_callbacks_source": "per-class names listed in kardinebi/dexpatch.py (RQ1, rP, DD2, vQ1)",
+    "comment_sticker_tap": "LX/0zRY;->LIZ",
+    "comment_sticker_sheet": "LX/14fh;->LJ",
+    "publication_date_author": "VideoAuthorInfoRelationAssem onViewCreated/pq",
+    "publication_date_post": "VideoDescAssem a2"
+  },
+  "missing": {
+    "hold_to_speed_feed": "LY/ATListenerS452S0100000_16;->onTouch$8",
+    "hold_to_speed_edge": "LX/16wu;->onTouch",
+    "native_settings_row": "LX/0MUp;->LIZ"
+  },
+  "remap": [
+    "RQ1",
+    "rP",
+    "DD2",
+    "vQ1"
+  ],
+  "sticker_candidates": {
+    "note": "dex files where StickerTemplate is referenced in 47.5.3; the four helper methods are inside these, not yet located",
+    "dex": [
+      "classes39.dex",
+      "classes11.dex",
+      "classes31.dex",
+      "classes36.dex",
+      "classes40.dex",
+      "classes27.dex",
+      "classes12.dex",
+      "classes15.dex"
+    ]
+  },
+  "anchors_found_47_5_3": {
+    "publication_date_post": "Lcom/ss/android/ugc/aweme/feed/model/Aweme;->getCreateTime()J (classes11/12/18/2.dex)",
+    "note_date": "Lcom/ss/android/ugc/aweme/profile/model/User;->getCreateTime()J is the account creation time, not the post time"
+  },
+  "sticker_candidates_found": {
+    "note": "no method with the old RQ1/rP shape (V, 5 params, View second, StickerTemplate last) exists in 47.5.3; these 4-param click handlers all take (View, 02HR, 0BLT, StickerTemplate) and return V; not confirmed as the old helpers",
+    "methods": [
+      "classes23 Lcom/ss/android/ugc/aweme/im/messagelist/api/ability/MessageListStickerClickAbility;->UO",
+      "classes23 Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/gif/DefaultStickerClickHandler;->UO",
+      "classes31 Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/adapter/ClickHandlerAssem;->UO",
+      "classes31 Lcom/ss/android/ugc/aweme/im/messagelist/api/ability/MessageListStickerClickAbility;->aP1",
+      "classes31 Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/gif/DefaultStickerClickHandler;->aP1",
+      "classes31 Lcom/ss/android/ugc/aweme/im/sdk/chat/ui/adapter/ClickHandlerAssem;->aP1"
+    ]
+  },
+  "date_anchors_47_5_3": {
+    "author_date_candidate": "Lcom/ss/android/ugc/aweme/feed/assem/videoauthorinfo/VideoAuthorInfoVM;->paramSync2StateAccept (classes5.dex) calls Lcom/ss/android/ugc/aweme/feed/model/Aweme;->getCreateTime()J; this is where the author date value comes from",
+    "old_anchor_status": "VideoAuthorInfoRelationAssem onViewCreated and pq exist in 47.5.3 (classes5.dex) but do not call getCreateTime; they build the view, not the date",
+    "post_date": "VideoDescAssem onViewCreated and pq exist; no getCreateTime call inside VideoDescAssem or VideoDescVM; post date location not found yet",
+    "status": "author date: candidate, not yet confirmed on device; post date: unresolved"
+  },
+  "missing_anchor_status_47_5_3": {
+    "hold_to_speed_feed": "LY/ATListenerS452S0100000_16; is absent in 47.5.3; no class with this prefix exists",
+    "hold_to_speed_edge": "LX/16wu; exists in classes32.dex but is a different class (constructor takes ECTrendingLiveAssem, method LIZ(View,String)V); the old onTouch is absent; do not use this name",
+    "native_settings_row": "LX/0MUp; exists in classes12.dex but is a different class (method invoke()Object, no LIZ); do not use this name",
+    "status": "the three anchors need a new search by behaviour, not by name"
+  },
+  "splash_check": "res/c/a8y.png and res/a/bio.xml are present in tiktok-47-5-3_1.apk; the 47.4.42 values (0x7f0413b8, a92.png, bi1.xml) are present too but are not the splash the build resolves for 47.5.3",
+  "hold_to_speed_candidates_47_5_3": {
+    "status": "candidates only, NOT confirmed; the speed setter is still unknown",
+    "setter": "Lcom/ss/android/ugc/aweme/feed/VideoViewCellRootView;->setEdgeSpeedupListener(0B5S;)V (classes4.dex), the only caller is Lcom/ss/android/ugc/aweme/feed/longvideo/edgespeedup/EdgeSpeedupAssem;->onViewCreated (classes5.dex)",
+    "edge_candidates": [
+      "classes5 EdgeSpeedupAssem.Zs(FF)V: calls isPaused, no direct speed setter (checked, 77 callees)",
+      "classes5 EdgeSpeedupAssem.Ys0(Z)V: 58 callees, speed setter not seen among direct calls",
+      "classes5 EdgeSpeedupAbility.Zs(FF)V and Cm(FF)V: same family, not yet checked"
+    ],
+    "next_step": "follow the callees of EdgeSpeedupAssem.Zs one level down to find the playback-speed setter",
+    "level2": {
+      "reads_speed": "EdgeSpeedupAssem.wq reads the current speed (calls getSpeed); it is not a setter",
+      "level1_callees_of_Zs": [
+        "EdgeSpeedupAssem.kq",
+        "lq",
+        "mq",
+        "pq",
+        "qq",
+        "wq",
+        "yq",
+        "zq",
+        "ICommerceSpeedupAbility.Zs"
+      ],
+      "setter_status": "not found yet; the playback-speed setter is one level further down from these"
+    }
+  },
+  "native_settings_row_47_5_3": {
+    "status": "candidate, NOT confirmed",
+    "stable_class": "Lcom/ss/android/ugc/aweme/setting/ui/SettingContainerActivity; (classes35.dex) -- this name is not obfuscated and may be more stable across versions than LX/0MUp",
+    "methods": "onCreate(Bundle)V, getFragmentContainer()I, addFragmentToBackStack()Z, LLLLLZ(SettingContainerActivity)V",
+    "note": "the old anchor LX/0MUp;->LIZ is an obfuscated helper that does not exist under that name in 47.5.3; SettingContainerActivity itself is the activity the mod row is placed on top of (per the 47.5.3 trial build log: \"the TikTok Mint row goes on top of SettingContainerActivity\"), so hooking its onCreate or LLLLLZ may replace the old anchor",
+    "next_step": "confirm which of onCreate/LLLLLZ builds the settings list, by checking what LLLLLZ calls"
+  }
+}

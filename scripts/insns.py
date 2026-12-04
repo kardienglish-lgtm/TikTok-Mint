@@ -1,0 +1,48 @@
+import struct
+# Width in 16-bit units of each Dalvik opcode (DEX format spec). Payload pseudo-instructions handled separately.
+W = {}
+def setw(lo, hi, w):
+    for op in range(lo, hi + 1): W[op] = w
+setw(0x00,0x00,1); setw(0x01,0x01,1); setw(0x02,0x02,2); setw(0x03,0x03,3)
+setw(0x04,0x04,1); setw(0x05,0x05,2); setw(0x06,0x06,3); setw(0x07,0x07,1); setw(0x08,0x08,2); setw(0x09,0x09,3)
+setw(0x0a,0x0d,1); setw(0x0e,0x11,1); setw(0x12,0x12,1); setw(0x13,0x13,2); setw(0x14,0x14,3); setw(0x15,0x15,2)
+setw(0x16,0x16,2); setw(0x17,0x17,3); setw(0x18,0x18,5); setw(0x19,0x19,2); setw(0x1a,0x1a,2); setw(0x1b,0x1b,3)
+setw(0x1c,0x1c,2); setw(0x1d,0x1e,1); setw(0x1f,0x1f,2); setw(0x20,0x20,2); setw(0x21,0x21,1); setw(0x22,0x22,2)
+setw(0x23,0x23,2); setw(0x24,0x24,3); setw(0x25,0x25,3); setw(0x26,0x26,3); setw(0x27,0x27,1); setw(0x28,0x28,1)
+setw(0x29,0x29,2); setw(0x2a,0x2a,3); setw(0x2b,0x2c,3); setw(0x2d,0x31,2); setw(0x32,0x37,2); setw(0x38,0x3d,2)
+setw(0x3e,0x43,1); setw(0x44,0x51,2); setw(0x52,0x5f,2); setw(0x60,0x6d,2); setw(0x6e,0x72,3); setw(0x73,0x73,1)
+setw(0x74,0x78,3); setw(0x79,0x7a,1); setw(0x7b,0x8f,1); setw(0x90,0xaf,2); setw(0xb0,0xcf,1); setw(0xd0,0xd7,2)
+setw(0xd8,0xe2,2); setw(0xe3,0xf9,1); setw(0xfa,0xfb,4); setw(0xfc,0xfd,3); setw(0xfe,0xff,2)
+INVOKE = set(range(0x6e,0x73)) | set(range(0x74,0x79)) | {0xfa,0xfb,0xfc,0xfd}
+
+def payload_len(data, base, k):
+    """units taken by a switch/array payload starting at unit k, or 0 if not a payload."""
+    ident = struct.unpack_from('<H', data, base + 2*k)[0]
+    if ident == 0x0100:
+        size = struct.unpack_from('<H', data, base + 2*(k+1))[0]
+        return 4 + 2*size
+    if ident == 0x0200:
+        size = struct.unpack_from('<H', data, base + 2*(k+1))[0]
+        return 2 + 4*size
+    if ident == 0x0300:
+        width = struct.unpack_from('<H', data, base + 2*(k+1))[0]
+        size = struct.unpack_from('<I', data, base + 2*(k+2))[0]
+        return 4 + ((size*width + 1)//2)
+    return 0
+
+def decode(data, base, count):
+    """Yield (unit_index, opcode, width, invoked_method_index_or_None) and check the walk lands on the end."""
+    k = 0
+    while k < count:
+        op = data[base + 2*k]
+        if op == 0x00:
+            pl = payload_len(data, base, k)
+            if pl:
+                yield (k, 0x00, pl, None); k += pl; continue
+        w = W.get(op, 1)
+        mi = None
+        if op in INVOKE and k + 1 < count:
+            mi = struct.unpack_from('<H', data, base + 2*(k+1))[0]
+        yield (k, op, w, mi)
+        k += w
+    return k

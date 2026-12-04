@@ -1,0 +1,19 @@
+{
+  "version": "47.4.42",
+  "package": "com.zhiliaoapp.musically",
+  "status": "verified",
+  "notes": "The current target. Everything the builder patches was checked against this APK.",
+  "splash": {
+    "drawable_id": "0x7f0413b8",
+    "resource_path": "res/c/a92.png",
+    "layout_path": "res/a/bi1.xml",
+    "layout": "verified 47.4.42 splash layout"
+  },
+  "anchors": {
+    "sticker_callbacks_source": "per-class names listed in kardinebi/dexpatch.py (RQ1, rP, DD2, vQ1)",
+    "comment_sticker_tap": "LX/0zRY;->LIZ",
+    "comment_sticker_sheet": "LX/14fh;->LJ",
+    "publication_date_author": "VideoAuthorInfoRelationAssem onViewCreated/pq",
+    "publication_date_post": "VideoDescAssem a2"
+  }
+}

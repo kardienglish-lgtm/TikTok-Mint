@@ -1,0 +1,102 @@
+# Привязки к TikTok
+
+Создано `mint porting`. Это все классы и методы TikTok, от которых зависят патчи.
+При переносе на новую версию каждая строка должна быть проверена по APK.
+
+- `LX/09tK;`
+- `LX/0GvU;`
+- `LX/0Gx4;`
+- `LX/0GyZ;`
+- `LX/0Gya;`
+- `LX/0HCj;`
+- `LX/0HEe;`
+- `LX/0L52;`: `LIZIZ`
+- `LX/0LMt;`: `n`, `o`
+- `LX/0MUp;`
+- `LX/0TFu;`
+- `LX/0TVv;`
+- `LX/0Vgo;`
+- `LX/0dQx;`
+- `LX/0oYe;`
+- `LX/0oah;`
+- `LX/0oir;`
+- `LX/0wiL;`
+- `LX/0wj1;`: `LJFF`
+- `LX/0wjq;`
+- `LX/0wk3;`
+- `LX/10iB;`
+- `LX/11Wv;`
+- `LX/11Ww;`
+- `LX/16wu;`
+- `LX/19ZK;`
+- `LX/1Fnt;`
+- `LX/1HkT;`: `setAnimation`
+- `LX/1HtZ;`: `LIZIZ`
+- `LX/1Htf;`
+- `LY/ATListenerS452S0100000_16;`
+- `Landroidx/activity/ComponentActivity;`
+- `Layout;`: `bind`
+- `Lcom/bytedance/frameworks/baselib/network/http/ok3/impl/urldispatcher/URLDispatcher;`
+- `Lcom/bytedance/ies/abmock/SettingsManager;`
+- `Lcom/bytedance/lighten/loader/SmartImageView;`
+- `Lcom/bytedance/tux/icon/TuxIconView;`
+- `Lcom/bytedance/tux/input/TuxTextView;`
+- `Lcom/ss/android/ugc/aweme/IAccountUserService;`
+- `Lcom/ss/android/ugc/aweme/base/model/UrlModel;`
+- `Lcom/ss/android/ugc/aweme/comment/commentlist/api/CommentApi;`
+- `Lcom/ss/android/ugc/aweme/comment/longpresspanel/ui/CommentLongPressFragment;`
+- `Lcom/ss/android/ugc/aweme/comment/model/Comment;`
+- `Lcom/ss/android/ugc/aweme/comment/model/CommentImageStruct;`
+- `Lcom/ss/android/ugc/aweme/comment/model/CommentStickerStruct;`
+- `Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2;`
+- `Lcom/ss/android/ugc/aweme/commentv2/commentlist/CommentApiV2SplitJson;`
+- `Lcom/ss/android/ugc/aweme/commentv2/commentlist/powercell/BaseCommentCell;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/avatar/FeedAvatarDefaultAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/desc/LandscapeVideoDescVM;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/desc/VideoDescAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/desc/VideoDescVM;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/digg/VideoDiggAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/share/VideoShareAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/videoauthorinfo/VideoAuthorInfoRelationAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/assem/videocomment/VideoCommentAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/controller/PlayerController;`
+- `Lcom/ss/android/ugc/aweme/feed/favorite/VideoFavoriteAssem;`
+- `Lcom/ss/android/ugc/aweme/feed/model/ACLCommonShare;`
+- `Lcom/ss/android/ugc/aweme/feed/model/Aweme;`: `getAid`
+- `Lcom/ss/android/ugc/aweme/feed/model/FeedItemList;`
+- `Lcom/ss/android/ugc/aweme/feed/model/PhotoModeImageUrlModel;`
+- `Lcom/ss/android/ugc/aweme/feed/model/Video;`
+- `Lcom/ss/android/ugc/aweme/feed/model/VideoControl;`
+- `Lcom/ss/android/ugc/aweme/im/common/model/BaseContact;`
+- `Lcom/ss/android/ugc/aweme/im/common/model/StickerBase;`
+- `Lcom/ss/android/ugc/aweme/im/common/model/StickerImage;`
+- `Lcom/ss/android/ugc/aweme/im/common/model/StickerItem;`
+- `Lcom/ss/android/ugc/aweme/im/contacts/api/model/IMContact;`
+- `Lcom/ss/android/ugc/aweme/im/contacts/api/model/IMUser;`
+- `Lcom/ss/android/ugc/aweme/im/message/template/card/StickerTemplate;`
+- `Lcom/ss/android/ugc/aweme/im/messagelist/api/ability/MessageListStickerClickAbility;`
+- `Lcom/ss/android/ugc/aweme/im/sdk/chat/messagelist/skeleton/cell/IMSkeletonLayoutReusedUISlotAssem;`
+- `Lcom/ss/android/ugc/aweme/im/sdk/chat/messagelist/skeleton/cell/SkeletonLayoutReusedUISlotAssem;`
+- `Lcom/ss/android/ugc/aweme/im/streak/api/IStreakService;`
+- `Lcom/ss/android/ugc/aweme/im/streak/api/StreakData;`
+- `Lcom/ss/android/ugc/aweme/im/streak/impl/StreakService;`
+- `Lcom/ss/android/ugc/aweme/music/model/Music;`
+- `Lcom/ss/android/ugc/aweme/offlinemode/ui/OfflineModeContentComponent;`
+- `Lcom/ss/android/ugc/aweme/offlinemode/ui/bottom/OfflineModeDetailBottomComponent;`
+- `Lcom/ss/android/ugc/aweme/offlinemode/ui/sheet/OfflineModeSheetPageAssem;`
+- `Lcom/ss/android/ugc/aweme/offlinemode/viewmodel/OfflineModeManagerVM;`
+- `Lcom/ss/android/ugc/aweme/profile/model/User;`
+- `Lcom/ss/android/ugc/aweme/relation/model/FriendsListResponse;`
+- `Lcom/ss/android/ugc/aweme/search/arch/v2/protocol/card/components/mediaplayer/components/desc/ui/SearchMediaTextDescAssem;`
+- `Lcom/ss/android/ugc/aweme/search/pages/result/topsearch/core/model/SearchMixFeedList;`
+- `Lcom/ss/android/ugc/aweme/ui/feed/photos/assem/PhotoSlideViewPagerComponent;`
+- `Lcom/ss/android/ugc/aweme/unifiedauth/push/UniAuthGuidePopupServiceImpl;`
+- `Lcom/ss/android/ugc/aweme/upvote/detail/videorepost/VideoRepostAssem;`
+- `Lcom/ss/android/ugc/aweme/video/simplayer/PlayerConfigImpl;`
+- `Lcom/ss/android/ugc/aweme/views/RoundingCornerLayout;`
+- `Lcom/ss/android/ugc/profile/platform/base/component/BaseContainerComponent;`
+- `Lcom/ss/android/ugc/profile/platform/base/data/UserProfileInfo;`
+- `Lcom/ss/android/ugc/profile/platform/business/tabs/container/AwemePagerAssem;`
+- `Lcom/ss/android/ugc/profile/platform/business/tabs/container/MineAwemePagerAssem;`
+- `Lcom/ss/android/ugc/profile/platform/business/tabs/container/other/UserAwemePagerAssemV2;`
+- `Lowner;`: `name`

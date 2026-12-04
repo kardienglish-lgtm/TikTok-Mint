@@ -1,0 +1,48 @@
+СБОРКА TIKTOK MINT
+==================
+
+Что нужно
+---------
+1. Codespace (или любой Linux) с Python 3 и JDK 17+ (java -version).
+2. Архив TikTok-Mint-knb-portable.zip и APK TikTok 47.4.42 (tiktok-47-4-42.apk)
+   в ОДНОЙ папке, например /workspaces/SuperOptimizer-26.4/.
+   APK кладётся мышкой из проводника, не создаётся скриптом.
+
+Шаги
+----
+1. Распаковать архив (старую папку TikTok-Mint-Kardinebi удалить):
+
+   cd /workspaces/SuperOptimizer-26.4
+   rm -rf TikTok-Mint-Kardinebi
+   unzip -q TikTok-Mint-knb-portable.zip
+
+2. Собрать одной командой:
+
+   ./TikTok-Mint-Kardinebi/scripts/build.sh
+
+3. Результат: TikTok-Mint-Kardinebi/build/TikTokMintBETA-on-47-4-42.apk
+   Размер около 350 МБ. Если меньше 300 МБ, сборка неполная.
+
+Правила
+-------
+- Не запускать вторую сборку, пока первая не закончилась. Это вызывает
+  «process pool was terminated» и «directory not empty».
+- Не использовать nohup и фон (&). Сборка идёт в том же окне.
+- Лог пишется в build_log.txt рядом с архивом.
+
+Частые ошибки
+-------------
+- «No module named PIL»: скрипт ставит pillow сам. Если не помогло:
+  python3 -m pip install --user --break-system-packages pillow
+- «Directory not empty» при удалении build: сначала остановить старые
+  процессы: pkill -f build.sh; pkill -f smali
+- «smali failed» / «ClassNotFoundException smali.Main»: повреждён smali.jar.
+  Удалить TikTok-Mint-Kardinebi/tools/smali.jar и запустить сборку снова.
+- «process pool ... terminated abruptly»: мало памяти. Закрыть другие
+  процессы и запустить сборку заново.
+
+Если сборка упала
+-----------------
+Скрипт сам печатает последние 30 строк лога. Для разбора нужны:
+  tail -40 build_log.txt
+Без токенов и секретов в чат.
